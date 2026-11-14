@@ -35,8 +35,8 @@
 
   /* ---------- Industry / Academic mode ---------- */
   const titles = {
-    industry: 'Dolapo Falana · Software Engineer (Mobile & Frontend)',
-    academic: 'Dolapo Falana · Prospective MSc student in Machine Learning',
+    industry: 'Dolapo Falana · Software Engineer',
+    academic: 'Dolapo Falana · Software Engineer · Prospective MSc student',
   };
   const setMode = (mode, save = true) => {
     root.dataset.mode = mode;
@@ -232,7 +232,7 @@
 
   /* ---------- reveal on scroll ---------- */
   if ('IntersectionObserver' in window && !reduceMotion) {
-    const revealEls = document.querySelectorAll('.case, .xp-row, .panel, .avatar, .about-text, .stats > div, .contact-row, .note, .section-head .sub');
+    const revealEls = document.querySelectorAll('.case, .xp-row, .roles li, .panel, .avatar, .about-text, .stats > div, .contact-row, .note, .section-head .sub');
     revealEls.forEach((el) => el.classList.add('reveal'));
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
