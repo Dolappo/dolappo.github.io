@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="industry">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,10 +23,14 @@
   <script>
     document.documentElement.classList.add('js');
     try { if (localStorage.getItem('df-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+    try {
+      var m = new URLSearchParams(location.search).get('mode') || localStorage.getItem('df-mode');
+      if (m === 'academic' || m === 'industry') document.documentElement.dataset.mode = m;
+    } catch (e) {}
   </script>
 </head>
-<body data-mode="industry">
-  <a class="skip" href="#work">Skip to content</a>
+<body>
+  <a class="skip" href="#top">Skip to content</a>
 
   <!-- background fluid smoke (desktop, WebGL) + cursor -->
   <canvas class="fluid" aria-hidden="true"></canvas>
@@ -40,9 +44,11 @@
   <header class="nav">
     <a href="#top" class="logo" aria-label="Dolapo Falana, back to top">DF<span>.</span></a>
     <nav class="nav-links" aria-label="Sections">
-      <a href="#work" class="roll"><span data-text="Work"><i>Work</i></span></a>
-      <a href="#experience" class="roll"><span data-text="Experience"><i>Experience</i></span></a>
-      <a href="#research" class="roll"><span data-text="Research"><i>Research</i></span></a>
+      <a href="#work" class="roll only-industry"><span data-text="Work"><i>Work</i></span></a>
+      <a href="#experience" class="roll only-industry"><span data-text="Experience"><i>Experience</i></span></a>
+      <a href="#research" class="roll only-academic"><span data-text="Research"><i>Research</i></span></a>
+      <a href="#projects" class="roll only-academic"><span data-text="Projects"><i>Projects</i></span></a>
+      <a href="#education" class="roll only-academic"><span data-text="Education"><i>Education</i></span></a>
       <a href="#about" class="roll"><span data-text="About"><i>About</i></span></a>
       <a href="#contact" class="roll"><span data-text="Contact"><i>Contact</i></span></a>
     </nav>
@@ -60,9 +66,11 @@
 
   <div class="drawer" id="drawer" hidden>
     <nav aria-label="Menu">
-      <a href="#work">Work</a>
-      <a href="#experience">Experience</a>
-      <a href="#research">Research</a>
+      <a href="#work" class="only-industry">Work</a>
+      <a href="#experience" class="only-industry">Experience</a>
+      <a href="#research" class="only-academic">Research</a>
+      <a href="#projects" class="only-academic">Projects</a>
+      <a href="#education" class="only-academic">Education</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -73,18 +81,23 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-meta mono">
-        <span class="hero-role">Software Engineer (Mobile &amp; Frontend) · Founder, DearTechBro &amp; Codie's World</span>
-        <span><i class="pulse"></i> Open to MSc research (Fall 2027) &amp; engineering roles</span>
+        <span class="hero-role only-industry">Software Engineer (Mobile &amp; Frontend) · Founder, DearTechBro &amp; Codie's World</span>
+        <span class="hero-role only-academic">Prospective MSc student · Machine learning · B.Tech Computer Science, FUTA</span>
+        <span class="only-industry"><i class="pulse"></i> Open to engineering roles &amp; freelance projects</span>
+        <span class="only-academic"><i class="pulse"></i> Applying for research MSc programmes, Fall 2027</span>
         <span>Lagos, Nigeria · <span class="clock" data-clock>--:--</span> WAT</span>
       </div>
 
       <h1 class="hero-title">
         <span class="line"><span>Dolapo Falana</span></span>
-        <span class="line"><span class="muted">builds
+        <span class="line"><span class="muted only-industry">builds
           <span class="hw" tabindex="0">
             <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 37h6M19 13h10M19 19h10M19 25h6"/></svg>software</span>
+          that</span><span class="muted only-academic">studies
+          <span class="hw" tabindex="0">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="10" cy="14" r="4"/><circle cx="10" cy="34" r="4"/><circle cx="24" cy="10" r="4"/><circle cx="24" cy="24" r="4"/><circle cx="24" cy="38" r="4"/><circle cx="38" cy="24" r="4"/><path d="M14 14l6-3M14 14l6 9M14 34l6-9M14 34l6 3M28 10l6 12M28 24h6M28 38l6-12"/></svg>models</span>
           that</span></span>
-        <span class="line"><span>works where
+        <span class="line"><span><span class="only-industry">works</span><span class="only-academic">work</span> where
           <span class="hw" tabindex="0">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 22v21M17 43h14M24 22l-7 21M24 22l7 21"/><path d="M15 15a12 12 0 0 1 18 0M10 10a19 19 0 0 1 28 0"/><path d="M8 6l32 32"/></svg>infrastructure</span></span></span>
         <span class="line"><span><em>doesn't.</em></span></span>
@@ -97,33 +110,104 @@
           Now bringing applied AI into the devices people actually carry.
         </p>
         <p class="lede only-academic">
-          Computer science graduate (B.Tech, FUTA, CGPA 4.22/5.00) and production engineer, seeking a research MSc
+          Computer science graduate (B.Tech, FUTA, CGPA 4.22/5.00) seeking a research MSc
           in machine learning. I want to make AI work on real devices and in low-resource settings:
           efficient on-device vision, low-resource African-language NLP, and trustworthy ML for health and finance.
         </p>
         <div class="cta">
-          <a class="btn primary magnetic" href="#work"><span>See the work</span></a>
-          <a class="btn magnetic only-academic" href="#research"><span>Research interests</span></a>
+          <a class="btn primary magnetic only-industry" href="#work"><span>See the work</span></a>
           <a class="btn magnetic only-industry" href="#experience"><span>Experience</span></a>
+          <a class="btn primary magnetic only-academic" href="#research"><span>Research interests</span></a>
+          <a class="btn magnetic only-academic" href="#projects"><span>Research projects</span></a>
           <a class="btn ghost magnetic" href="https://github.com/Dolappo" target="_blank" rel="noopener"><span>GitHub ↗</span></a>
         </div>
       </div>
 
-      <dl class="stats">
+      <dl class="stats only-industry">
         <div><dt><span data-count="4">4</span>+ yrs</dt><dd>shipping production software</dd></div>
         <div><dt><span data-count="100">100</span>K+</dt><dd>downloads on an app I re-engineered</dd></div>
         <div><dt>−<span data-count="40">40</span>%</dt><dd>app launch time</dd></div>
+        <div><dt><span data-count="2">2</span> SDKs</dt><dd>shipped at NadaPay: web checkout and Flutter wallet</dd></div>
+      </dl>
+      <dl class="stats only-academic">
+        <div><dt>4.22</dt><dd>CGPA out of 5.00, B.Tech Computer Science</dd></div>
         <div><dt>2×</dt><dd>BLEU on Hausa→English MT (5.88 → 11.85)</dd></div>
+        <div><dt>0.94</dt><dd>ROC AUC, explainable heart-disease model</dd></div>
+        <div><dt>A</dt><dd>grade for my final-year research project</dd></div>
       </dl>
       <span class="scroll-hint mono" aria-hidden="true">Scroll</span>
     </section>
 
+    <!-- RESEARCH -->
+    <section id="research" class="section only-academic">
+      <div class="section-head">
+        <span class="mono idx">01 / Research</span>
+        <h2 class="split">Questions I want to study</h2>
+        <p class="sub">They come from shipping products where the network, the phone or the data is the hard part.</p>
+      </div>
+      <div class="panels">
+        <article class="panel" tabindex="0">
+          <span class="mono p-n">A</span>
+          <h3>Efficient, on-device vision</h3>
+          <p>How do we make vision models accurate enough to trust and small enough to run on a mid-range phone with no network, for field mapping, agriculture and health?</p>
+        </article>
+        <article class="panel" tabindex="0">
+          <span class="mono p-n">B</span>
+          <h3>Low-resource African-language NLP</h3>
+          <p>My Hausa MT work showed that data quality beat model size. I want to study learning from small, noisy corpora for languages like Hausa and Yoruba (my first language).</p>
+        </article>
+        <article class="panel" tabindex="0">
+          <span class="mono p-n">C</span>
+          <h3>Trustworthy ML for health &amp; finance</h3>
+          <p>Interpretable, privacy-aware models for decisions people care about, from heart-disease risk to fraud in mobile banking.</p>
+        </article>
+        <article class="panel" tabindex="0">
+          <span class="mono p-n">D</span>
+          <h3>Reliable mobile &amp; financial systems</h3>
+          <p>Energy, performance and security of the apps that millions rely on, informed by four years of building them.</p>
+        </article>
+      </div>
+      <p class="note mono">Applying for research MSc programmes starting Fall 2027. If you supervise in these areas, I'd love to hear from you.</p>
+    </section>
+
+    <!-- RESEARCH PROJECTS (academic) -->
+    <section id="projects" class="section only-academic">
+      <div class="section-head">
+        <span class="mono idx">02 / Projects</span>
+        <h2 class="split">Research projects</h2>
+        <p class="sub">Small studies so far, each with code and numbers you can check.</p>
+      </div>
+      <div class="cases">
+        <article class="case">
+          <p class="case-metric"><span>5.88 → 11.85</span><small class="mono">BLEU</small></p>
+          <div class="case-body">
+            <p class="case-tag mono">Final-year project · NLP · 2024</p>
+            <h3>Hausa → English neural machine translation</h3>
+            <p>Graded A. I fine-tuned MarianMT (Helsinki-NLP opus-mt-ha-en) for a low-resource African language. Most of the gain came from the data: I cleaned a noisy 4,735-pair corpus down to 3,284 reliable pairs, then trained for 10 epochs on an Apple M1. The lesson I took away, and want to study properly: for low-resource languages, data quality can matter more than model size.</p>
+            <ul class="chips"><li>PyTorch</li><li>Transformers</li><li>MarianMT</li><li>Low-resource NLP</li></ul>
+          </div>
+          <a class="case-link" href="https://github.com/Dolappo/eng_to_hausa_mlt" target="_blank" rel="noopener" aria-label="Hausa MT code on GitHub">Code <i>↗</i></a>
+        </article>
+
+        <article class="case">
+          <p class="case-metric"><span>0.94</span><small class="mono">ROC AUC</small></p>
+          <div class="case-body">
+            <p class="case-tag mono">Independent project · Health ML</p>
+            <h3>Explainable heart-disease risk prediction</h3>
+            <p>Compared Random Forest and XGBoost on the UCI heart-disease data (accuracy 0.902), then used SHAP to show which factors drive each prediction, because a clinician won't trust a model they can't question.</p>
+            <ul class="chips"><li>scikit-learn</li><li>XGBoost</li><li>SHAP</li><li>Interpretability</li></ul>
+          </div>
+          <a class="case-link" href="https://github.com/Dolappo/Heart-Disease-Risk-Prediction" target="_blank" rel="noopener" aria-label="Heart-disease model code on GitHub">Code <i>↗</i></a>
+        </article>
+      </div>
+    </section>
+
     <!-- SELECTED WORK -->
-    <section id="work" class="section">
+    <section id="work" class="section only-industry">
       <div class="section-head">
         <span class="mono idx">01 / Work</span>
         <h2 class="split">Selected work</h2>
-        <p class="sub">Products and experiments, each led by what changed because of it.</p>
+        <p class="sub">Products I've built and shipped, each led by what changed because of it.</p>
       </div>
 
       <div class="cases">
@@ -168,16 +252,6 @@
           </div>
           <a class="case-link" href="https://www.deartechbro.com" target="_blank" rel="noopener" aria-label="Visit DearTechBro">Visit <i>↗</i></a>
         </article>
-        <article class="case">
-          <p class="case-metric"><span>5.88 → 11.85</span><small class="mono">BLEU</small></p>
-          <div class="case-body">
-            <p class="case-tag mono">Research · NLP · 2024</p>
-            <h3>Hausa → English neural machine translation</h3>
-            <p>Final-year project (grade A). Fine-tuned MarianMT (Helsinki-NLP opus-mt-ha-en) for a low-resource African language. Most of the gain came from the data: I cleaned a noisy 4,735-pair corpus down to 3,284 reliable pairs, then trained for 10 epochs on an Apple M1.</p>
-            <ul class="chips"><li>PyTorch</li><li>Transformers</li><li>MarianMT</li><li>Low-resource NLP</li></ul>
-          </div>
-          <a class="case-link" href="https://github.com/Dolappo/eng_to_hausa_mlt" target="_blank" rel="noopener" aria-label="Hausa MT code on GitHub">Code <i>↗</i></a>
-        </article>
 
         <article class="case">
           <p class="case-metric"><span>Offline</span><small class="mono">field-ready</small></p>
@@ -199,16 +273,6 @@
           </div>
         </article>
 
-        <article class="case">
-          <p class="case-metric"><span>0.94</span><small class="mono">ROC AUC</small></p>
-          <div class="case-body">
-            <p class="case-tag mono">Research · Health ML</p>
-            <h3>Explainable heart-disease risk prediction</h3>
-            <p>Compared Random Forest and XGBoost on the UCI heart-disease data (accuracy 0.902), then used SHAP to show which factors drive each prediction, because a clinician won't trust a model they can't question.</p>
-            <ul class="chips"><li>scikit-learn</li><li>XGBoost</li><li>SHAP</li><li>Interpretability</li></ul>
-          </div>
-          <a class="case-link" href="https://github.com/Dolappo/Heart-Disease-Risk-Prediction" target="_blank" rel="noopener" aria-label="Heart-disease model code on GitHub">Code <i>↗</i></a>
-        </article>
 
         <article class="case">
           <p class="case-metric"><span>1000s</span><small class="mono">bank customers</small></p>
@@ -233,7 +297,7 @@
     </section>
 
     <!-- EXPERIENCE -->
-    <section id="experience" class="section">
+    <section id="experience" class="section only-industry">
       <div class="section-head">
         <span class="mono idx">02 / Experience</span>
         <h2 class="split">Where I've built</h2>
@@ -381,62 +445,79 @@
       </ol>
     </section>
 
-    <!-- RESEARCH -->
-    <section id="research" class="section">
+    <!-- EDUCATION (academic) -->
+    <section id="education" class="section only-academic">
       <div class="section-head">
-        <span class="mono idx">03 / Research</span>
-        <h2 class="split">Questions I want to study</h2>
-        <p class="sub">They come from shipping products where the network, the phone or the data is the hard part.</p>
+        <span class="mono idx">03 / Education</span>
+        <h2 class="split">Education &amp; training</h2>
       </div>
-      <div class="panels">
-        <article class="panel" tabindex="0">
-          <span class="mono p-n">A</span>
-          <h3>Efficient, on-device vision</h3>
-          <p>How do we make vision models accurate enough to trust and small enough to run on a mid-range phone with no network, for field mapping, agriculture and health?</p>
+      <div class="cases">
+        <article class="case">
+          <p class="case-metric"><span>4.22 / 5.00</span><small class="mono">CGPA · Second Class Upper</small></p>
+          <div class="case-body">
+            <p class="case-tag mono">2018 – 2024 · Akure, Nigeria</p>
+            <h3>B.Tech Computer Science, Federal University of Technology, Akure (FUTA)</h3>
+            <p>Final-year project: neural machine translation for Hausa, a low-resource African language (grade A). The 2022 nationwide university strike (ASUU) extended the programme by a year.</p>
+            <ul class="chips"><li>Machine learning</li><li>Algorithms</li><li>Data structures</li><li>Databases</li></ul>
+          </div>
         </article>
-        <article class="panel" tabindex="0">
-          <span class="mono p-n">B</span>
-          <h3>Low-resource African-language NLP</h3>
-          <p>My Hausa MT work showed that data quality beat model size. I want to study learning from small, noisy corpora for languages like Hausa and Yoruba (my first language).</p>
-        </article>
-        <article class="panel" tabindex="0">
-          <span class="mono p-n">C</span>
-          <h3>Trustworthy ML for health &amp; finance</h3>
-          <p>Interpretable, privacy-aware models for decisions people care about, from heart-disease risk to fraud in mobile banking.</p>
-        </article>
-        <article class="panel" tabindex="0">
-          <span class="mono p-n">D</span>
-          <h3>Reliable mobile &amp; financial systems</h3>
-          <p>Energy, performance and security of the apps that millions rely on, informed by four years of building them.</p>
+
+        <article class="case">
+          <p class="case-metric"><span>7</span><small class="mono">ML &amp; vision certificates</small></p>
+          <div class="case-body">
+            <p class="case-tag mono">Since graduating</p>
+            <h3>Further study in computer vision and machine learning</h3>
+            <p><b>University of Colorado Boulder:</b> Computer Vision Specialization · Deep Learning for Computer Vision · Modern AI Models for Vision &amp; Multimodal Understanding · Data Mining Pipeline.<br><b>MathWorks:</b> Image Segmentation · Introduction to Image Processing.<br><b>Udacity:</b> Generative AI.</p>
+            <ul class="chips"><li>Computer vision</li><li>Deep learning</li><li>Multimodal models</li><li>Data mining</li></ul>
+          </div>
         </article>
       </div>
-      <p class="note mono">Applying for research MSc programmes starting Fall 2027. If you supervise in these areas, I'd love to hear from you.</p>
     </section>
 
     <!-- ABOUT -->
     <section id="about" class="section">
       <div class="section-head">
-        <span class="mono idx">04 / About</span>
+        <span class="mono idx"><span class="only-industry">03</span><span class="only-academic">04</span> / About</span>
         <h2 class="split">The short version</h2>
       </div>
       <div class="about">
         <div class="avatar"><img src="assets/photo.jpg" alt="Dolapo Falana, smiling, in a black-and-white portrait" width="960" height="1279" loading="lazy" decoding="async"></div>
         <div class="about-text">
-          <p class="about-lead">I'm Dolapo James Falana, a software engineer from Nigeria. I started building mobile apps as a student and have since shipped software for banks, logistics companies, ride-hailing, schools and field teams.</p>
-          <p>Most of what I build has to survive weak networks, cheap phones and real money. That's what pulls me toward AI research: making models that work under those constraints, not just in the lab.</p>
+          <p class="about-lead only-industry">I'm Dolapo James Falana, a software engineer from Nigeria. I started building mobile apps as a student and have since shipped software for banks, fintech, logistics, ride-hailing, schools and field teams, and founded two edtech products.</p>
+          <p class="only-industry">Most of what I build has to survive weak networks, cheap phones and real money. I care about the parts users never see: start-up time, offline sync, security, and the architecture that keeps a product fast as it grows. I'm now growing into backend and systems design, building with Python, Docker and cloud services.</p>
+          <p class="about-lead only-academic">I'm Dolapo James Falana, a computer science graduate from Nigeria applying for a research MSc in machine learning, starting Fall 2027.</p>
+          <p class="only-academic">My questions come from places where the network, the phone or the data is the hard part. I want to study how to make models that hold up under those constraints, measure it properly, and publish what I find.</p>
 
-          <div class="facts">
+          <div class="facts only-industry">
             <div>
               <h4 class="mono">Education</h4>
-              <p><b>B.Tech Computer Science</b>, Federal University of Technology, Akure (FUTA), 2018–2024<br>CGPA 4.22 / 5.00, Second Class Upper. Final-year project: grade A.</p>
+              <p><b>B.Tech Computer Science</b>, Federal University of Technology, Akure (FUTA), 2018–2024 · CGPA 4.22 / 5.00</p>
             </div>
             <div>
               <h4 class="mono">Stack</h4>
-              <p>Flutter/Dart · Kotlin · Swift/SwiftUI · Firebase · Supabase · Node.js · MongoDB · ArcGIS SDK<br>Python · PyTorch · TensorFlow · scikit-learn · LangChain</p>
+              <p>Flutter/Dart · Kotlin · Swift/SwiftUI · React · TypeScript<br>Firebase · Supabase · Node.js · MongoDB · AWS (S3, CloudFront) · Cloudflare Workers · Docker · ArcGIS SDK</p>
             </div>
             <div>
               <h4 class="mono">Certifications</h4>
-              <p>Computer Vision Specialization, Deep Learning for CV, Modern AI Models for Vision &amp; Multimodal Understanding, Data Mining Pipeline (CU Boulder) · Image Segmentation; Intro to Image Processing (MathWorks) · Systems Architecture; Cloud Native &amp; DevOps (IBM) · Generative AI (Udacity) · Secure Coding</p>
+              <p>Systems Architecture; Cloud Native &amp; DevOps (IBM) · Generative AI (Udacity) · Secure Coding</p>
+            </div>
+            <div>
+              <h4 class="mono">Languages</h4>
+              <p>English (fluent) · Yoruba (native) · French (basic)</p>
+            </div>
+          </div>
+          <div class="facts only-academic">
+            <div>
+              <h4 class="mono">Research interests</h4>
+              <p>On-device and efficient vision · Low-resource African-language NLP · Trustworthy, interpretable ML</p>
+            </div>
+            <div>
+              <h4 class="mono">Research toolkit</h4>
+              <p>Python · PyTorch · TensorFlow · Hugging Face Transformers · scikit-learn · XGBoost · SHAP · LangChain</p>
+            </div>
+            <div>
+              <h4 class="mono">Looking for</h4>
+              <p>A thesis-based MSc with a supervisor in machine learning, computer vision or NLP, starting Fall 2027.</p>
             </div>
             <div>
               <h4 class="mono">Languages</h4>
@@ -449,10 +530,12 @@
 
     <!-- CONTACT -->
     <section id="contact" class="section contact">
-      <span class="mono idx">05 / Contact</span>
-      <h2 class="big split">Let's build something that <em>works</em> out there.</h2>
+      <span class="mono idx"><span class="only-industry">04</span><span class="only-academic">05</span> / Contact</span>
+      <h2 class="big split only-industry">Let's build something that <em>works</em> out there.</h2>
+      <h2 class="big split only-academic">Let's study what makes AI <em>work</em> out there.</h2>
       <div class="contact-row">
-        <p class="sub">For roles, collaborations or MSc supervision.</p>
+        <p class="sub only-industry">For engineering roles, freelance projects and collaborations.</p>
+        <p class="sub only-academic">For MSc supervision and research collaboration.</p>
         <a class="orb magnetic" href="https://github.com/Dolappo" target="_blank" rel="noopener"><span>GitHub ↗</span></a>
       </div>
       <div class="cta">

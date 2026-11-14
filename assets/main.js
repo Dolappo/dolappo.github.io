@@ -34,18 +34,26 @@
   });
 
   /* ---------- Industry / Academic mode ---------- */
-  const setMode = (mode) => {
-    body.dataset.mode = mode;
+  const titles = {
+    industry: 'Dolapo Falana · Software Engineer (Mobile & Frontend)',
+    academic: 'Dolapo Falana · Prospective MSc student in Machine Learning',
+  };
+  const setMode = (mode, save = true) => {
+    root.dataset.mode = mode;
+    document.title = titles[mode];
     document.querySelectorAll('[data-set-mode]').forEach((b) =>
       b.setAttribute('aria-pressed', String(b.dataset.setMode === mode)));
-    try { localStorage.setItem('df-mode', mode); } catch (e) {}
+    if (save) { try { localStorage.setItem('df-mode', mode); } catch (e) {} }
   };
   document.querySelectorAll('[data-set-mode]').forEach((b) =>
-    b.addEventListener('click', () => setMode(b.dataset.setMode)));
-  let saved = null;
-  try { saved = localStorage.getItem('df-mode'); } catch (e) {}
-  const initial = new URLSearchParams(location.search).get('mode') || saved;
-  if (initial === 'academic' || initial === 'industry') setMode(initial);
+    b.addEventListener('click', () => {
+      if (root.dataset.mode === b.dataset.setMode) return;
+      setMode(b.dataset.setMode);
+      // the sections differ per mode, so start the reader at the top of the new version
+      if (scrollY > innerHeight * 0.6) scrollTo({ top: 0, behavior: 'auto' });
+    }));
+  // the head script already picked the mode (from ?mode= or the saved choice) before first paint
+  setMode(root.dataset.mode === 'academic' ? 'academic' : 'industry', false);
 
   /* ---------- hero intro ---------- */
   const start = () => {

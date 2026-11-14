@@ -172,7 +172,7 @@ body.cursor-hidden .cursor, body.cursor-hidden .cursor-dot { opacity: 0; }
 .mode-switch button { position: relative; z-index: 1; padding: 6px 14px; border-radius: 999px; color: var(--muted); transition: color var(--t-2) var(--ease); }
 .mode-switch button[aria-pressed="true"] { color: var(--accent-ink); }
 .mode-pill { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--accent); transition: transform var(--t-2) var(--ease); }
-body[data-mode="academic"] .mode-pill { transform: translateX(100%); }
+html[data-mode="academic"] .mode-pill { transform: translateX(100%); }
 
 .theme-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-2); display: grid; place-items: center; flex: none; position: relative; z-index: 2; background: var(--glass); transition: border-color var(--t-1) var(--ease); }
 .theme-btn:hover { border-color: var(--text); }
@@ -199,16 +199,17 @@ body { transition: background-color var(--t-3) var(--ease), color var(--t-3) var
 .drawer nav a:nth-child(3) { animation-delay: .1s; }
 .drawer nav a:nth-child(4) { animation-delay: .15s; }
 .drawer nav a:nth-child(5) { animation-delay: .2s; }
+.drawer nav a:nth-child(6) { animation-delay: .25s; }
+.drawer nav a:nth-child(7) { animation-delay: .3s; }
 .drawer p { color: var(--muted); }
 @keyframes rise { from { transform: translateY(40px); opacity: 0; } }
 
 /* Industry / Academic modes */
-body[data-mode="industry"] .only-academic, body[data-mode="academic"] .only-industry { display: none !important; }
+html[data-mode="industry"] .only-academic, html[data-mode="academic"] .only-industry { display: none !important; }
 
 /* ============ layout ============ */
 main { position: relative; z-index: 1; display: flex; flex-direction: column; }
 .hero { order: -2; }
-body[data-mode="academic"] #research { order: -1; }
 .section, .hero { width: 100%; max-width: var(--max); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
 .section { padding-top: clamp(90px, 13vw, 160px); scroll-margin-top: 10px; }
 
